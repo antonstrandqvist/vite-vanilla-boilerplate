@@ -1,24 +1,31 @@
 import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
+import { createPagination } from './pagination';
+const container = document.getElementById('app');
+const button = document.querySelector('button');
+let page = 1
+let pages = 20
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`
 
-setupCounter(document.querySelector('#counter'))
+function fetchImages(page) {
+  fetch(`https://image-feed-api.vercel.app/api/images?page=${page}`)
+  .then(resp => resp.json())
+  .then(json => console.log(json))
+}
+
+function init() {
+  fetchImages(1);
+  for(let i = 1; i <= pages; i++) {
+    createPagination(i);
+  } 
+}
+
+function handelClick() {
+  page++
+  fetchImages(page)
+}
+
+button.addEventListener('click',handelClick);
+
+
+init();
+
