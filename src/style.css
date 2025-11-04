@@ -94,3 +94,10 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: opacity 0.1s ease-in-out;
+}

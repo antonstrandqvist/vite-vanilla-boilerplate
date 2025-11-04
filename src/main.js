@@ -1,24 +1,56 @@
+import { people } from './data'; 
 import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
+import { renderPerson } from './render';
+import { fetchImage } from './api';
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`
 
-setupCounter(document.querySelector('#counter'))
+const state = {
+  likes: 0
+}
+
+function renderTotalLikes() {
+  const likes = document.querySelector('.likes')
+  likes.innerHTML = state.likes;
+}
+  
+function renderButton() {
+  const button = document.querySelector('button');
+  button.innerHTML = `LIKE ${state.likes}`;
+}
+
+
+function setState(newState) {
+  Object.assign(state, newState);
+  renderTotalLikes();
+  renderButton();
+}
+
+document.querySelector('button').addEventListener('click', () => {
+  setState({ likes: state.likes + 1 });
+});
+
+async function init() {
+  const images = await fetchImage();
+  const totalLikes = images.data.reduce((sum, item) => sum + item.likes_count, 0)
+  setState({likes: totalLikes});
+}
+
+init();
+
+
+
+
+const peopleWithLabel = people.map((item) => {
+  return {
+    ...item,
+    label: item.age > 30 ? `old` : `young`
+  }
+});
+
+const oldPeople = people.filter((item) => item.name.includes('a'));
+
+const combinedAge = people.reduce((sum, item) => sum + item.age, 0);
+ 
+
+// images.data.map((img) => renderPerson(img))
+
