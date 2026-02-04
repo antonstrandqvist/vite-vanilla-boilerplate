@@ -1,96 +1,276 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
 
-  color-scheme: light dark;
+.halloween-container {
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+ 
+.halloween-icon {
+  position: absolute;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.halloween-icon:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
+@keyframes floatUp {
+  0% { 
+    transform: translateY(100vh) rotate(0deg) scale(0.5); 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+    transform: translateY(90vh) rotate(36deg) scale(0.8);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translateY(50vh) rotate(180deg) scale(1);
+  }
+  80% {
+    opacity: 0.7;
+    transform: translateY(10vh) rotate(324deg) scale(0.9);
+  }
+  100% { 
+    transform: translateY(-10vh) rotate(360deg) scale(0.3); 
+    opacity: 0; 
+  }
+}
+
+:root {
+  font-family: "Griffy", system-ui;
+  font-weight: 300;
+  font-style: normal;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://cdn.suwalls.com/wallpapers/holidays/halloween-pattern-on-black-49233-3840x2160.jpg') 
+  ;
+  background-size: cover;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* made changes to header and h1 for theme button to align to the right */
+header {
+  max-width: 95%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center
 }
-a:hover {
-  color: #535bf2;
+
+header h1 {
+  margin: 0;
+  flex-grow: 1;
+  text-align: center;
+  padding-right: 50px; /* since the light theme toggle is 50px wide */
+  padding-left: 0; 
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  padding: 0;
+  min-width: 300px;
   text-align: center;
+  color: white;
+  
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #f7df1eaa);
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
 
 button {
+  margin-bottom: 20px;
   border-radius: 8px;
-  border: 1px solid transparent;
+  border: 1px solid orangered;
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
   background-color: #1a1a1a;
   cursor: pointer;
+  color: inherit;
   transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  height: 40px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+img {
+  width: 30px;
+  height: auto;
+ border-radius: 50%;
+}
+
+p {
+  display:inline-flex;
+  margin: 0;
+  font-size: 55px;
+  padding: 1rem 1.5rem;
+  position: relative;
+  top: -38px;
+  line-height: 95px;
+}
+
+#app {
+  max-width: 90%;
+  margin: 20px auto;
+  margin-bottom: 40px;
+  padding: 4rem 2rem 2rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+
+  background: rgba(255, 255, 255, 0.1);   /* translucent background */
+  backdrop-filter: blur(10px);            /* blur effect */
+  -webkit-backdrop-filter: blur(10px);    /* Safari support */
+  border: 1px solid rgba(137, 50, 0, 0.888); /* subtle border */
+
+}
+
+footer{
+  padding: 2rem 0;
+}
+
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100px;        /* Adjust size as needed */
+  height: 100px;       /* Or remove to let the image size itself */
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  /* Spooky spiderweb overlay */
+  background-color: rgba(0, 0, 0, 0.7); /* semi-transparent dark base */
+  background-image: url('https://www.collette.co.nz/images/609151/spiderweb.jpg');
+  background-size: cover;      /* cover entire image */
+  background-repeat: no-repeat;
+  background-position: center;
+
+  opacity: 1;                  /* fully visible overlay */
+  transition: opacity 0.5s ease;
+  cursor: pointer;
+  z-index:  2;                  /* on top of image */
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;        /* allow clicks to hit the image after revealing */
+}
+
+#app-title{
+  color: rgb(242, 59, 4);
+  font-size: 52px;
+  margin: 0;
+}
+
+.normaltext {
+  font-family: 'Courier New', Courier, monospace;
+  opacity: 0.7;
+}
+
+/* The music button */
+.playPauseBtn {
+  font-size: 26px; 
+  color: rgb(242, 59, 4);
+  opacity: 0.8;
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+/* The slider button */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+  margin-right: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #fffafa;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 25px;
+  width: 25px;
+  left: 4px;
+  background-image: url('slider-icon.svg');
+  background-size: cover;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked+.slider {
+  background-color: black;
+}
+
+input:checked+.slider:before {
+  -webkit-transform: translateX(16px);
+  -ms-transform: translateX(16px);
+  transform: translateX(16px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Light theme changes */
+body.light-theme {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.929), rgba(255, 247, 242, 0.906)),
+    url('https://cdn.suwalls.com/wallpapers/holidays/halloween-pattern-on-black-49233-3840x2160.jpg');
+  color: #242424;
+}
+
+body.light-theme button {
+  background-color: rgb(24, 6, 0);
+  color: white;
+  border: 1px solid rgb(24, 6, 0);
+}
+
+body.light-theme #app {
+  border: rgba(255, 252, 252, 0.909);
+  box-shadow: 0 4px 10px rgba(194, 133, 120, 0.234);
 }
